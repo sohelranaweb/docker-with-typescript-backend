@@ -5,7 +5,7 @@ let server: Server;
 
 async function main() {
   try {
-    server = app.listen(5000, () => {
+    server = app.listen(5000, "0.0.0.0", () => {
       console.log(`app is listening on port 5000`);
     });
   } catch (err) {
