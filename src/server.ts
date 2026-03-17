@@ -1,15 +1,18 @@
 import { Server } from "http";
 import app from "./app";
+import { errorlogger, logger } from "./app/src/shared/loggers";
 
 let server: Server;
 
 async function main() {
   try {
-    server = app.listen(5000, "0.0.0.0", () => {
-      console.log(`app is listening on port 5000`);
+    server = app.listen(process.env.PORT, "0.0.0.0", () => {
+      console.log(`app is listening on port ${process.env.PORT}`);
+      logger.info(`app is listening on port ${process.env.PORT}`);
     });
   } catch (err) {
     console.log(err);
+    errorlogger.error(err);
   }
 }
 
@@ -17,6 +20,7 @@ main();
 
 process.on("unhandledRejection", (err) => {
   console.log(`😈 unahandledRejection is detected , shutting down ...`, err);
+  errorlogger.error(err);
   if (server) {
     server.close(() => {
       process.exit(1);
@@ -27,5 +31,6 @@ process.on("unhandledRejection", (err) => {
 
 process.on("uncaughtException", () => {
   console.log(`😈 uncaughtException is detected , shutting down ...`);
+  errorlogger.error("uncaughtException is detected");
   process.exit(1);
 });
